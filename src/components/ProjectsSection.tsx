@@ -296,7 +296,7 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
                           src={project.image}
                           alt={`${project.title} project preview`}
                           loading="lazy"
-                          className="project-img-drift h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                          className="h-full w-full object-cover"
                         />
                         <ProjectAnimatedOverlay projectId={project.id} />
                       </>

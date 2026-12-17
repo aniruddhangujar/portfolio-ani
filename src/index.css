@@ -253,3 +253,21 @@
     animation: none;
   }
 }
+
+@keyframes sapling-leaves-sway {
+  0% {
+    transform: rotate(-1.2deg) scale(1);
+  }
+  100% {
+    transform: rotate(1.2deg) scale(1.015);
+  }
+}
+
+@keyframes stix-fox-bob {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-3px);
+  }
+}
