@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Claybound temporary placeholder visual">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09070D" />
+      <stop offset="50%" stop-color="#140D0B" />
+      <stop offset="100%" stop-color="#06060B" />
+    </linearGradient>
+    <radialGradient id="clayGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#FF944D" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="clayBlockTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="clayBlockLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#9A3412" />
+    </linearGradient>
+    <linearGradient id="clayBlockRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C2410C" />
+      <stop offset="100%" stop-color="#7C2D12" />
+    </linearGradient>
+    <pattern id="techGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bgGrad)" />
+  <rect width="1280" height="720" fill="url(#techGrid)" />
+  <rect width="1280" height="720" fill="url(#clayGlow)" />
+
+  <!-- Corner Tech Brackets -->
+  <g stroke="#F59E0B" stroke-opacity="0.5" stroke-width="2" fill="none">
+    <path d="M 48 84 L 48 48 L 84 48" />
+    <path d="M 1196 48 L 1232 48 L 1232 84" />
+    <path d="M 48 636 L 48 672 L 84 672" />
+    <path d="M 1196 672 L 1232 672 L 1232 636" />
+  </g>
+
+  <!-- Stylized Tactile Isometric Clay Block -->
+  <g transform="translate(640, 290)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="112" rx="115" ry="28" fill="#000000" fill-opacity="0.55" />
+    <!-- Top Face -->
+    <polygon points="0,-78 96,-26 0,26 -96,-26" fill="url(#clayBlockTop)" stroke="#FDE68A" stroke-opacity="0.45" stroke-width="1.5" />
+    <!-- Left Face -->
+    <polygon points="-96,-26 0,26 0,104 -96,52" fill="url(#clayBlockLeft)" stroke="#FDBA74" stroke-opacity="0.25" stroke-width="1.5" />
+    <!-- Right Face -->
+    <polygon points="96,-26 0,26 0,104 96,52" fill="url(#clayBlockRight)" stroke="#FDBA74" stroke-opacity="0.2" stroke-width="1.5" />
+    <!-- Tactile Clay Highlight Dot -->
+    <circle cx="-28" cy="-32" r="10" fill="#FEF3C7" fill-opacity="0.3" />
+    <circle cx="24" cy="-14" r="6" fill="#FEF3C7" fill-opacity="0.22" />
+  </g>
+
+  <!-- Center Labels -->
+  <g text-anchor="middle" font-family="monospace">
+    <rect x="468" y="446" width="344" height="30" rx="15" fill="rgba(245,158,11,0.14)" stroke="#F59E0B" stroke-opacity="0.55" />
+    <text x="640" y="466" fill="#FCD34D" font-size="13" letter-spacing="3" font-weight="700">
+      TEMPORARY PLACEHOLDER
+    </text>
+    <text x="640" y="534" fill="#F4F5FA" font-size="44" letter-spacing="8" font-weight="700">
+      CLAYBOUND
+    </text>
+    <text x="640" y="572" fill="#A2A7BF" font-size="15" letter-spacing="2">
+      TACTILE WEB GAME // SCREENSHOTS COMING SOON
+    </text>
+    <text x="640" y="612" fill="#6C728D" font-size="12" letter-spacing="1.5">
+      SWAP /assets/claybound/placeholder.svg WITH OFFICIAL GAMEPLAY CAPTURES
+    </text>
+  </g>
+</svg>

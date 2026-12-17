@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #05050a;
+  --bg-elevated: #0b0c16;
+  --bg-glass: rgba(12, 13, 24, 0.72);
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --text-primary: #f4f5fa;
+  --text-secondary: #a2a7bf;
+  --text-muted: #6c728d;
+  --accent-cyan: #00f0ff;
+  --accent-magenta: #ff2ef5;
+  --accent-violet: #7a3bff;
+  --accent-amber: #ff944d;
+  --accent-chrome: #e5e8f2;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+  }
+
+  ::selection {
+    background: rgba(255, 46, 245, 0.35);
+    color: #ffffff;
+  }
+}
+
+/* Typography Families */
+.font-pixel {
+  font-family: "Pixelify Sans", "Space Grotesk", sans-serif;
+}
+
+.font-pixel-micro {
+  font-family: "Silkscreen", "JetBrains Mono", monospace;
+}
+
+.font-sans-body {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Brushed Chrome Display Gradient */
+.chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #e1e5f2 48%, #8f96b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.holo-text {
+  background: linear-gradient(95deg, #00f0ff 0%, #e4e7f5 35%, #ff2ef5 70%, #ff944d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.holo-cyan-magenta {
+  background: linear-gradient(95deg, #00f0ff 0%, #7a3bff 52%, #ff2ef5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature Holographic Pill CTA (inspired by reference) */
+.cyber-pill-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 9999px;
+  padding: 0.9rem 1.9rem;
+  background: linear-gradient(135deg, #0a0a14 0%, #170d29 50%, #0a0a14 100%);
+  color: #ffffff;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  isolation: isolate;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 0 24px rgba(255, 46, 245, 0.25),
+    0 0 42px rgba(255, 148, 77, 0.14);
+}
+
+.cyber-pill-cta::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  z-index: -2;
+  background: linear-gradient(
+    115deg,
+    #7a3bff 0%,
+    #ff2ef5 38%,
+    #ff944d 72%,
+    #00f0ff 100%
+  );
+  background-size: 200% 200%;
+  transition: background-position 400ms ease, filter 280ms ease;
+}
+
+.cyber-pill-cta::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 9999px;
+  z-index: -1;
+  background: radial-gradient(
+    120% 140% at 85% 50%,
+    rgba(255, 148, 77, 0.22) 0%,
+    rgba(255, 46, 245, 0.2) 38%,
+    rgba(10, 10, 20, 0.96) 75%
+  );
+  transition: opacity 280ms ease;
+}
+
+.cyber-pill-cta:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 0 32px rgba(255, 46, 245, 0.48),
+    0 0 60px rgba(0, 240, 255, 0.22);
+}
+
+.cyber-pill-cta:hover::before {
+  background-position: 100% 50%;
+}
+
+.cyber-pill-cta:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 4px;
+}
+
+/* Cyber Glass Surface */
+.cyber-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 17, 32, 0.8) 0%,
+    rgba(9, 10, 18, 0.72) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Chamfered Glass Card for MY JOURNEY */
+.journey-chamfer {
+  clip-path: polygon(
+    16px 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%,
+    0 16px
+  );
+}
+
+@keyframes journey-orbital-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.25;
+  }
+}
+
+.journey-orbital-pulse {
+  animation: journey-orbital-pulse 2.8s ease-in-out infinite;
+}
+
+/* Subtle Architectural Cyber Grid */
+.cyber-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle CRT / Pixel Matrix Texture */
+.cyber-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Pixel Corner Brackets Helper */
+.pixel-brackets {
+  position: relative;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05050a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7a3bff, #ff2ef5);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyber-pill-cta,
+  .cyber-pill-cta::before {
+    transition: none;
+  }
+
+  .journey-orbital-pulse {
+    animation: none;
+  }
+}
