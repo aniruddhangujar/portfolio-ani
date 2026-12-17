@@ -230,3 +230,26 @@
     animation: none;
   }
 }
+
+@keyframes project-img-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.035) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.6%, -0.4%, 0);
+  }
+}
+
+.project-img-drift {
+  animation: project-img-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-img-drift {
+    animation: none;
+  }
+}
