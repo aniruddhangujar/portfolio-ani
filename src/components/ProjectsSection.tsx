@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { PORTFOLIO_DATA, type ProjectItem } from '../data/portfolio';
+import { ProjectAnimatedOverlay } from './ProjectAnimatedOverlay';
 
 const ClayboundPreviewCanvas = lazy(() => import('./three/ClayboundPreviewCanvas'));
 
@@ -290,12 +291,15 @@ export function ProjectsSection({ onSelectProject, onScrollToY }: ProjectsSectio
                         <ClayboundPreviewCanvas />
                       </Suspense>
                     ) : (
-                      <img
-                        src={project.image}
-                        alt={`${project.title} project preview`}
-                        loading="lazy"
-                        className="project-img-drift h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                      />
+                      <>
+                        <img
+                          src={project.image}
+                          alt={`${project.title} project preview`}
+                          loading="lazy"
+                          className="project-img-drift h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                        />
+                        <ProjectAnimatedOverlay projectId={project.id} />
+                      </>
                     )}
                     {/* Subtle Vignette & Hover Live Preview Badge */}
                     <div
